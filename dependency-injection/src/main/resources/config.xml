@@ -4,8 +4,13 @@
     xsi:schemaLocation="
         http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
         
-<bean id = "myVehicle" class = "com.EngineeringDigest.vehicles.Car">
+<bean id = "myVehicle" class = "com.EngineeringDigest.vehicles.Bus">
+  <!-- <constructor-arg  ref="myDiscountService"/> -->
+  <property name="discountService" ref ="myDiscountService"></property>
+ 
+</bean>
 
+<bean id = "myDiscountService" class = "com.EngineeringDigest.vehicles.FestivalDiscountServiceImpl">
 </bean>
 
 
