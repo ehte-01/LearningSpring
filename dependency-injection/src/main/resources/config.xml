@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
     xsi:schemaLocation="
-        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
         
-<bean id = "myVehicle" class = "com.EngineeringDigest.vehicles.Bus">
+        <context:property-placeholder location="classpath:car.properties"/>
+        
+<bean id = "myVehicle" class = "com.EngineeringDigest.vehicles.Car" scope="prototype">
   <!-- <constructor-arg  ref="myDiscountService"/> -->
   <property name="discountService" ref ="myDiscountService"></property>
+ <property name="brandName" value="${car.brand}"></property>
+<property name="mrp" value="${car.mrp}"></property>
  
 </bean>
 
