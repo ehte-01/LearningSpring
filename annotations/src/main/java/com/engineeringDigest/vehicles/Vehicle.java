@@ -2,6 +2,7 @@ package com.engineeringDigest.vehicles;
 
 public interface Vehicle {
 
-	String getMileage();
-	
+	public String getMileage();
+	public String getDiscountMessage();
+	public double getMrp();
 }
